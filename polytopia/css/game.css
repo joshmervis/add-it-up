@@ -1,0 +1,348 @@
+/* game.css - Polytopia game styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar */
+#top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #16213e;
+  border-bottom: 2px solid #0f3460;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+#top-bar .info-group {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+#top-bar .info-item {
+  font-size: 14px;
+}
+
+#top-bar .info-item .label {
+  color: #8888aa;
+  margin-right: 4px;
+}
+
+.stars-icon { color: #ffdd44; }
+
+#btn-end-turn {
+  background: #e94560;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#btn-end-turn:hover {
+  background: #ff6b81;
+}
+
+/* Main Layout */
+#main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left Panel */
+#left-panel {
+  width: 220px;
+  background: #16213e;
+  border-right: 2px solid #0f3460;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+#info-panel {
+  padding: 12px;
+}
+
+.panel-section {
+  margin-bottom: 16px;
+}
+
+.panel-section h3 {
+  font-size: 16px;
+  color: #ffdd44;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #0f3460;
+  padding-bottom: 4px;
+}
+
+.panel-section h4 {
+  font-size: 13px;
+  color: #aabbcc;
+  margin-bottom: 6px;
+}
+
+.panel-section p {
+  font-size: 12px;
+  color: #8888aa;
+  line-height: 1.5;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 2px 0;
+}
+
+.stat-row span:first-child {
+  color: #8888aa;
+}
+
+.special-text {
+  font-size: 11px;
+  color: #66ccff;
+  font-style: italic;
+  margin-top: 6px;
+  padding: 4px;
+  background: rgba(102, 204, 255, 0.1);
+  border-radius: 3px;
+}
+
+.converted-text {
+  font-size: 11px;
+  color: #cc44ff;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.unit-status {
+  font-size: 11px;
+  color: #ff8866;
+  margin-top: 6px;
+}
+
+.train-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  background: #0f3460;
+  color: #e0e0e0;
+  border: 1px solid #1a4a7a;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.train-btn:hover:not(.disabled) {
+  background: #1a5a9a;
+}
+
+.train-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Canvas Container */
+#canvas-container {
+  flex: 1;
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Bottom Bar */
+#bottom-bar {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  background: #16213e;
+  border-top: 2px solid #0f3460;
+  height: 40px;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+#btn-tech-tree {
+  background: #533483;
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#btn-tech-tree:hover {
+  background: #7045af;
+}
+
+/* Tech Tree Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: #16213e;
+  border: 2px solid #0f3460;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px; right: 12px;
+  font-size: 24px;
+  color: #8888aa;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #ffffff;
+}
+
+.modal-content h2 {
+  color: #ffdd44;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Tech Grid */
+#tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.tech-card {
+  background: #0a1628;
+  border: 2px solid #1a3a5a;
+  border-radius: 6px;
+  padding: 10px;
+  transition: all 0.2s;
+}
+
+.tech-card.researched {
+  border-color: #44cc44;
+  background: rgba(68, 204, 68, 0.1);
+}
+
+.tech-card.available {
+  border-color: #ffdd44;
+  cursor: pointer;
+}
+
+.tech-card.available:hover {
+  background: rgba(255, 221, 68, 0.15);
+  transform: translateY(-2px);
+}
+
+.tech-card.locked {
+  opacity: 0.35;
+}
+
+.tech-card.too-expensive {
+  opacity: 0.6;
+  border-color: #553333;
+}
+
+.tech-name {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.tech-cost {
+  font-size: 12px;
+  color: #ffdd44;
+  margin-bottom: 4px;
+}
+
+.tech-prereq {
+  font-size: 10px;
+  color: #8888aa;
+  margin-bottom: 4px;
+}
+
+.tech-unlocks {
+  font-size: 11px;
+  color: #66ccff;
+}
+
+/* Game Over Modal */
+#gameover-modal .modal-content {
+  text-align: center;
+  min-width: 350px;
+}
+
+#gameover-modal h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.scores {
+  margin: 16px 0;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 20px;
+  font-size: 16px;
+}
+
+.action-btn {
+  background: #e94560;
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.2s;
+}
+
+.action-btn:hover {
+  background: #ff6b81;
+}

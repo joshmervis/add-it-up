@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polytopia - Strategy Game</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div id="top-bar">
+    <div class="info-group">
+      <span class="info-item" id="turn-display">Turn 1/30</span>
+      <span class="info-item"><span class="stars-icon">★</span> <span id="stars-display">5 (+1/turn)</span></span>
+      <span class="info-item" id="score-display">Score: 0</span>
+    </div>
+    <button id="btn-end-turn">End Turn (E)</button>
+  </div>
+
+  <!-- Main Area -->
+  <div id="main-area">
+    <!-- Left Panel -->
+    <div id="left-panel">
+      <div id="info-panel">
+        <div class="panel-section">
+          <h3>Polytopia</h3>
+          <p>Click a unit to move it.<br>Click a city to train units.<br>Press E or click End Turn.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div id="canvas-container">
+      <canvas id="game-canvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div id="bottom-bar">
+    <button id="btn-tech-tree">Tech Tree</button>
+    <span style="color: #8888aa; font-size: 12px;">Click resources in your territory to harvest them (requires tech)</span>
+  </div>
+
+  <!-- Tech Tree Modal -->
+  <div id="tech-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="tech-modal-close">&times;</button>
+      <h2>Technology Tree</h2>
+      <div id="tech-grid"></div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal-overlay">
+    <div class="modal-content" id="gameover-content">
+    </div>
+  </div>
+
+  <!-- Scripts in dependency order -->
+  <script src="js/constants.js"></script>
+  <script src="js/gameState.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/units.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/cities.js"></script>
+  <script src="js/tech.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
